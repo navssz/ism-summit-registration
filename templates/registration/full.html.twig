@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Summit Full{% endblock %}
+
+{% block body %}
+    <main class="container mt-5">
+        <section class="p-5 rounded shadow-sm bg-light">
+            <h1>Registration Closed</h1>
+
+            <p>
+                Sorry, {{ summit.title }} is already fully booked.
+            </p>
+
+            <a href="/" class="btn btn-secondary">
+                Back to Homepage
+            </a>
+        </section>
+    </main>
+{% endblock %}

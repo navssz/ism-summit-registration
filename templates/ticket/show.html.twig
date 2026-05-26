@@ -1,0 +1,187 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Your ISM Summit Ticket{% endblock %}
+
+{% block body %}
+    <style>
+        .ticket-page {
+            min-height: 90vh;
+            background: linear-gradient(135deg, #eef3f7 0%, #ffffff 100%);
+            padding: 60px 0;
+        }
+
+        .ticket-card {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 43, 79, 0.18);
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #002b4f 0%, #004b7a 100%);
+            color: white;
+            padding: 35px 40px;
+        }
+
+        .ticket-header h1 {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .ticket-body {
+            padding: 40px;
+        }
+
+        .ticket-number {
+            background-color: #f5a000;
+            color: #002b4f;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .ticket-info p {
+            margin-bottom: 12px;
+            color: #26384a;
+            font-size: 16px;
+        }
+
+        .qr-box {
+            text-align: center;
+            background: #f7f8fa;
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .qr-box img {
+            max-width: 190px;
+            width: 100%;
+        }
+
+        .back-btn {
+            background-color: #f5a000;
+            color: #002b4f;
+            font-weight: 800;
+            border-radius: 30px;
+            padding: 12px 26px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        .back-btn:hover {
+            background-color: #ffb52e;
+            color: #002b4f;
+        }
+        .ticket-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .print-btn {
+            background-color: #002b4f;
+            color: white;
+            font-weight: 800;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 26px;
+        }
+
+        .print-btn:hover {
+            background-color: #004b7a;
+            color: white;
+        }
+
+        @media print {
+            nav,
+            .ticket-actions {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .ticket-page {
+                background: white !important;
+                padding: 0 !important;
+            }
+
+            .ticket-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+
+    <section class="ticket-page">
+        <div class="container">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <h1>Registration Successful</h1>
+                    <p class="mb-0">Your ISM Summit ticket has been generated.</p>
+                </div>
+
+                <div class="ticket-body">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-7">
+                            <div class="ticket-info">
+                                <h2 class="mb-3">
+                                    {{ registration.firstName }} {{ registration.lastName }}
+                                </h2>
+
+                                <p><strong>Email:</strong> {{ registration.email }}</p>
+                                <p><strong>Organization:</strong> {{ registration.organization ?: '-' }}</p>
+                                <p><strong>Meal Preference:</strong> {{ registration.mealPreference }}</p>
+
+                                <hr>
+
+                                <p><strong>Summit:</strong> {{ registration.summit.title }}</p>
+                                <p><strong>City:</strong> {{ registration.summit.city }}</p>
+                                <p><strong>Campus:</strong> {{ registration.summit.campusName }}</p>
+                                <p><strong>Date:</strong> {{ registration.summit.eventDate|date('d F Y, H:i') }}</p>
+                                <p><strong>Location:</strong> {{ registration.summit.location }}</p>
+
+                                <div class="ticket-number">
+                                    Ticket No: {{ registration.ticketNumber }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="qr-box">
+                                <h5 class="mb-3">QR Code</h5>
+
+                                <img
+                                    src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data={{ registration.ticketNumber|url_encode }}"
+                                    alt="Ticket QR Code"
+                                >
+
+                                <p class="text-muted mt-3 mb-0">
+                                    Scan this QR code at the event entrance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-actions">
+                        <button onclick="window.print()" class="print-btn">
+                            Download / Print Ticket
+                        </button>
+
+                        <a href="{{ path('app_home') }}" class="back-btn">
+                            Back to Event Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ISM Summit Event{% endblock %}
+
+{% block body %}
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #002b4f 0%, #004b7a 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .hero-badge {
+            background-color: #f5a000;
+            color: #002b4f;
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            font-size: 18px;
+            max-width: 700px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .register-btn {
+            background-color: #f5a000;
+            color: #002b4f;
+            font-weight: 800;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .register-btn:hover {
+            background-color: #ffb52e;
+            color: #002b4f;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .event-card h3 {
+            color: #002b4f;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .event-card p,
+        .event-card li {
+            color: #26384a;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            color: #002b4f;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .company-slider {
+            overflow: hidden;
+            background: white;
+            padding: 35px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: scrollLogos 25s linear infinite;
+        }
+
+        .company-logo-box {
+            min-width: 190px;
+            height: 95px;
+            margin: 0 25px;
+            background: #f7f8fa;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 21px;
+            color: #002b4f;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .company-logo-box:hover {
+            background-color: #fff6df;
+            border-color: #f5a000;
+        }
+
+        @keyframes scrollLogos {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+
+    <section class="hero-section">
+        <div class="container">
+            <span class="hero-badge">ISM Campus Event</span>
+
+            <h1 class="hero-title">
+                ISM Data Science Institute Summit
+            </h1>
+
+            <p class="hero-text">
+                Join the ISM Summit to connect with leading companies, industry experts,
+                students, and professionals. The event brings together business,
+                technology, data science, artificial intelligence, and career networking
+                in one interactive platform.
+            </p>
+
+            <a href="{{ path('app_register') }}" class="register-btn">
+                Register Now
+            </a>
+        </div>
+    </section>
+
+    <main class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="event-card">
+                    <h3>Event Details</h3>
+
+                    <p><strong>Summit:</strong> {{ summit.title }}</p>
+                    <p><strong>City:</strong> {{ summit.city }}</p>
+                    <p><strong>Campus:</strong> {{ summit.campusName }}</p>
+                    <p><strong>Date:</strong> {{ summit.eventDate|date('d F Y, H:i') }}</p>
+                    <p><strong>Location:</strong> {{ summit.location }}</p>
+                    <p><strong>Available Seats:</strong> {{ availableSeats }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="event-card">
+                    <h3>About the Event</h3>
+
+                    <p>
+                        The summit focuses on digital transformation, business intelligence,
+                        artificial intelligence, data-driven decision making, and future
+                        career opportunities for students.
+                    </p>
+
+                    <p>
+                        Participants will attend company sessions, expert talks, networking
+                        activities, and discussions about the future of business and technology.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="event-card">
+                    <h3>Why Attend?</h3>
+
+                    <ul>
+                        <li>Meet company representatives</li>
+                        <li>Explore internships and working student jobs</li>
+                        <li>Learn about digital business trends</li>
+                        <li>Build your professional network</li>
+                        <li>Connect with ISM students and alumni</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="my-5">
+        <div class="container">
+            <h2 class="section-title text-center">
+                Companies Joining the Summit
+            </h2>
+
+            <p class="text-center mb-4">
+                Meet recruiters and professionals from leading consulting, technology,
+                energy, and business companies.
+            </p>
+        </div>
+
+        <div class="company-slider">
+            <div class="slider-track">
+                <div class="company-logo-box">SAP</div>
+                <div class="company-logo-box">Deloitte</div>
+                <div class="company-logo-box">Accenture</div>
+                <div class="company-logo-box">PwC</div>
+                <div class="company-logo-box">KPMG</div>
+                <div class="company-logo-box">E.ON</div>
+                <div class="company-logo-box">Microsoft</div>
+                <div class="company-logo-box">IBM</div>
+
+                <div class="company-logo-box">SAP</div>
+                <div class="company-logo-box">Deloitte</div>
+                <div class="company-logo-box">Accenture</div>
+                <div class="company-logo-box">PwC</div>
+                <div class="company-logo-box">KPMG</div>
+                <div class="company-logo-box">E.ON</div>
+                <div class="company-logo-box">Microsoft</div>
+                <div class="company-logo-box">IBM</div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

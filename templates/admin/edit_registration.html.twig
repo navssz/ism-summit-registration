@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Registration{% endblock %}
+
+{% block body %}
+    <style>
+        .edit-page {
+            min-height: 90vh;
+            background: linear-gradient(135deg, #eef3f7 0%, #ffffff 100%);
+            padding: 60px 0;
+        }
+
+        .edit-card {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 10px 30px rgba(0, 43, 79, 0.12);
+        }
+
+        .edit-badge {
+            background-color: #f5a000;
+            color: #002b4f;
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .edit-card h1 {
+            color: #002b4f;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .edit-subtitle {
+            color: #6c757d;
+            margin-bottom: 35px;
+        }
+
+        .form-field-space {
+            margin-bottom: 26px;
+        }
+
+        .edit-card label {
+            color: #002b4f;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .edit-card .form-control,
+        .edit-card .form-select {
+            height: 52px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #ccd6df;
+            font-size: 15px;
+        }
+
+        .edit-card .form-control:focus,
+        .edit-card .form-select:focus {
+            border-color: #f5a000;
+            box-shadow: 0 0 0 0.2rem rgba(245, 160, 0, 0.18);
+        }
+
+        .save-btn {
+            background-color: #f5a000;
+            color: #002b4f;
+            font-weight: 800;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 28px;
+            margin-top: 10px;
+        }
+
+        .save-btn:hover {
+            background-color: #ffb52e;
+            color: #002b4f;
+        }
+
+        .cancel-btn {
+            border-radius: 30px;
+            padding: 13px 28px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+    </style>
+
+    <section class="edit-page">
+        <div class="container">
+            <div class="edit-card">
+                <span class="edit-badge">Admin Edit</span>
+
+                <h1>Edit Registration</h1>
+
+                <p class="edit-subtitle">
+                    Editing registration for
+                    <strong>{{ registration.firstName }} {{ registration.lastName }}</strong>
+                </p>
+
+                {{ form_start(form) }}
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-field-space">
+                            {{ form_row(form.firstName) }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-field-space">
+                            {{ form_row(form.lastName) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field-space">
+                    {{ form_row(form.email) }}
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-field-space">
+                            {{ form_row(form.phone) }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-field-space">
+                            {{ form_row(form.organization) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field-space">
+                    {{ form_row(form.mealPreference) }}
+                </div>
+
+                <button type="submit" class="btn save-btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ path('app_admin_registrations') }}" class="btn btn-outline-secondary cancel-btn">
+                    Cancel
+                </a>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login to the site{% endblock %}
+
+{% block body %}
+    <style>
+        body {
+            background-color: #eef1f4;
+        }
+
+        .login-page-wrapper {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            width: 500px;
+            background: white;
+            padding: 45px 50px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-logo {
+            text-align: center;
+            font-size: 38px;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .login-logo .orange {
+            color: #f5a000;
+        }
+
+        .login-logo .black {
+            color: #111;
+        }
+
+        .login-input {
+            height: 43px;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+
+        .login-button {
+            background-color: #2f435c;
+            border-color: #2f435c;
+            color: white;
+            padding: 9px 20px;
+            border-radius: 3px;
+        }
+
+        .login-button:hover {
+            background-color: #243449;
+            border-color: #243449;
+            color: white;
+        }
+
+        .login-small-link {
+            font-size: 14px;
+            color: #2f435c;
+            text-decoration: none;
+        }
+
+        .login-small-link:hover {
+            text-decoration: underline;
+        }
+
+        .login-divider {
+            margin: 28px 0 22px 0;
+            border-top: 1px solid #ddd;
+        }
+
+        .language-row {
+            font-size: 14px;
+            color: #2f435c;
+        }
+
+        .cookie-btn {
+            background-color: #d3d3d3;
+            border: 1px solid #bcbcbc;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 3px;
+            color: #222;
+        }
+
+        .help-circle {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #002b4f;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+    </style>
+
+    <div class="login-page-wrapper">
+        <div class="login-box">
+            <div class="login-logo">
+                <span class="orange"></span><span class="black">ISM</span>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    Invalid username or password.
+                </div>
+            {% endif %}
+
+            <form method="post">
+                <div class="mb-3">
+                    <input
+                        type="text"
+                        value="{{ last_username }}"
+                        name="_username"
+                        id="username"
+                        class="form-control login-input"
+                        placeholder="Username"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <input
+                        type="password"
+                        name="_password"
+                        id="password"
+                        class="form-control login-input"
+                        placeholder="Password"
+                        required
+                    >
+                </div>
+
+                <button class="btn login-button" type="submit">
+                    Log in
+                </button>
+
+                <div class="mt-3">
+                    <a href="#" class="login-small-link">Lost password?</a>
+                </div>
+
+                <div class="login-divider"></div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="language-row">
+                        English (en) ▾
+                    </div>
+
+                    <button type="button" class="cookie-btn">
+                        Cookies notice
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="help-circle">
+        ?
+    </div>
+{% endblock %}

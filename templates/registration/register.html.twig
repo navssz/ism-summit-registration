@@ -1,0 +1,303 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register for ISM Summit{% endblock %}
+
+{% block body %}
+    <style>
+        .registration-page {
+            min-height: 90vh;
+            background: linear-gradient(135deg, #eef3f7 0%, #ffffff 100%);
+            padding: 60px 0;
+        }
+
+        .registration-wrapper {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .registration-info {
+            background: linear-gradient(135deg, #002b4f 0%, #004b7a 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 43, 79, 0.25);
+        }
+
+        .registration-badge {
+            background-color: #f5a000;
+            color: #002b4f;
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .registration-info h1 {
+            font-weight: 800;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .registration-info p {
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .event-detail-box {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 25px;
+        }
+
+        .event-detail-box p {
+            margin-bottom: 10px;
+        }
+
+        .registration-form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 43, 79, 0.12);
+        }
+
+        .registration-form-card h2 {
+            color: #002b4f;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #6c757d;
+            margin-bottom: 28px;
+        }
+
+        .registration-form-card label {
+            color: #002b4f;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+
+        .registration-form-card input,
+        .registration-form-card select {
+            border-radius: 10px;
+            padding: 13px 15px;
+            border: 1px solid #ccd6df;
+            min-height: 50px;
+        }
+
+        .registration-form-card input:focus,
+        .registration-form-card select:focus {
+            border-color: #f5a000;
+            box-shadow: 0 0 0 0.2rem rgba(245, 160, 0, 0.18);
+        }
+        .form-field-space {
+            margin-bottom: 26px;
+        }
+
+        .custom-checkbox-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-top: 28px;
+            margin-bottom: 18px;
+            width: 100%;
+        }
+
+        .custom-checkbox-input {
+            width: 18px !important;
+            height: 18px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            float: none !important;
+            position: static !important;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox-text {
+            margin: 0 !important;
+            padding: 0 !important;
+            color: #002b4f;
+            font-weight: 700;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+
+
+        .registration-form-card label {
+            margin-bottom: 9px;
+            font-weight: 700;
+        }
+
+        .registration-form-card .row {
+            margin-bottom: 4px;
+        }
+        .submit-btn {
+            background-color: #f5a000;
+            color: #002b4f;
+            font-weight: 800;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 28px;
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .submit-btn:hover {
+            background-color: #ffb52e;
+            color: #002b4f;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #002b4f;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            color: #f5a000;
+        }
+
+
+    </style>
+
+    <section class="registration-page">
+        <div class="container registration-wrapper">
+            <div class="row g-4 align-items-stretch">
+
+                <div class="col-lg-5">
+                    <div class="registration-info">
+                        <span class="registration-badge">Registration Open</span>
+
+                        <h1>{{ summit.title }}</h1>
+
+                        <p>
+                            Complete your registration for the ISM Data Science Institute Summit.
+                            Seats are limited, so please enter your details carefully.
+                        </p>
+
+                        <div class="event-detail-box">
+                            <p><strong>City:</strong> {{ summit.city }}</p>
+                            <p><strong>Campus:</strong> {{ summit.campusName }}</p>
+                            <p><strong>Date:</strong> {{ summit.eventDate|date('d F Y, H:i') }}</p>
+                            <p><strong>Location:</strong> {{ summit.location }}</p>
+                            <p><strong>Available Seats:</strong> {{ availableSeats }}</p>
+                        </div>
+
+                        <p class="mt-4 mb-0">
+                            After submitting the form, you will receive a unique ticket number
+                            for your summit registration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="registration-form-card">
+                        <h2>Guest Registration</h2>
+                        <p class="form-subtitle">
+                            Please fill in your information below.
+                        </p>
+
+                        {% for message in app.flashes('danger') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        {{ form_start(form) }}
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-field-space">
+                                    {{ form_row(form.firstName) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-field-space">
+                                    {{ form_row(form.lastName) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-field-space">
+                            {{ form_row(form.email) }}
+                            <div id="email-check-message" class="email-check-message"></div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-field-space">
+                                    {{ form_row(form.phone) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-field-space">
+                                    {{ form_row(form.organization) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-field-space">
+                            {{ form_row(form.mealPreference) }}
+                        </div>
+
+                        <div class="custom-checkbox-row">
+                            {{ form_widget(form.newsletterConsent, {
+                                'attr': {
+                                    'class': 'custom-checkbox-input'
+                                }
+                            }) }}
+
+                            <label for="{{ form.newsletterConsent.vars.id }}" class="custom-checkbox-text">
+                                I would like to receive event updates and newsletter emails.
+                            </label>
+                        </div>
+                        {{ form_errors(form.newsletterConsent) }}
+
+                        <div class="custom-checkbox-row">
+                            {{ form_widget(form.privacyConsent, {
+                                'attr': {
+                                    'class': 'custom-checkbox-input'
+                                }
+                            }) }}
+
+                            <label for="{{ form.privacyConsent.vars.id }}" class="custom-checkbox-text">
+                                I agree to the data protection policy.
+                            </label>
+                        </div>
+                        {{ form_errors(form.privacyConsent) }}
+
+                        <button type="submit" class="submit-btn">
+                            Complete Registration
+                        </button>
+
+                        {{ form_end(form) }}
+
+                        <a href="{{ path('app_home') }}" class="back-link">
+                            ← Back to Event Page
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    {% for message in app.flashes('duplicate_email') %}
+        <script>
+            alert("{{ message|e('js') }}");
+        </script>
+    {% endfor %}
+
+
+{% endblock %}

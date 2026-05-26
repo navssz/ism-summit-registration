@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Registration Successful{% endblock %}
+
+{% block body %}
+    <main class="container mt-5">
+        <section class="p-5 rounded shadow-sm bg-light">
+            <h1>Registration Successful</h1>
+
+            <p>Thank you, {{ registration.firstName }} {{ registration.lastName }}.</p>
+
+            <p>
+                Your ticket number is:
+                <strong>{{ registration.ticketNumber }}</strong>
+            </p>
+
+            <p>
+                You are registered for:
+                <strong>{{ registration.summit.title }}</strong>
+            </p>
+
+            <a href="/" class="btn btn-secondary">
+                Back to Homepage
+            </a>
+        </section>
+    </main>
+{% endblock %}
