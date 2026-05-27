@@ -10,7 +10,7 @@ security:
             memory:
                 users:
                     daddyofthewebsite:
-                        password: '$2y$12$B.U.POkL8PWeap8tSUBnJubTx0yZAV7u5t2eq6QYtHeDKZhEwQmw.'
+                        password: '$2y$12$PSdFtwVkynka7UXdzu2m3.ELgopkwIsq1J8JzpLLZUoOoo13qNZNe'
                         roles: ['ROLE_ADMIN']
 
                     nerddd:
