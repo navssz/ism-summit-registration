@@ -68,3 +68,7 @@ This project follows the task requirement to create a Symfony web application wi
 ```text
 Username: nerddd
 Password: user123
+
+adminusername : daddyofthewebsite
+Password: exterminator
+
